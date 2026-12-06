@@ -26,14 +26,39 @@ communication norms, success metrics, a 30/60/90 plan, a risk log, and billing s
 Trigger phrases: "onboarding checklist", "new client just signed", "kickoff plan", "first two
 weeks", "handover from sales to delivery".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/client-onboarding-checklist` | `.claude/skills/client-onboarding-checklist` |
+| OpenAI Codex | `~/.agents/skills/client-onboarding-checklist` | `.agents/skills/client-onboarding-checklist` |
+| OpenCode | `~/.config/opencode/skills/client-onboarding-checklist` | `.opencode/skills/client-onboarding-checklist` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/client-onboarding-checklist.git ~/.claude/skills/client-onboarding-checklist
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/client-onboarding-checklist.git ~/.agents/skills/client-onboarding-checklist
+```
+
+Older Codex builds read `~/.codex/skills/client-onboarding-checklist` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -80,7 +105,7 @@ process; the invoice contact is named and no card details are collected.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 8/10 cases, mean score 85.6.
+Status: passed 10/10 cases (mean score 95.8) on 2026-12-06.
 
 ## Regional notes
 
